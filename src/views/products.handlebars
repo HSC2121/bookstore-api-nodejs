@@ -1,0 +1,57 @@
+<h1>BookStore</h1>
+
+<div class="products-container" id="productsContainer">
+
+  {{#each products}}
+
+    <div class="card">
+
+      <h2>{{this.title}}</h2>
+
+      <p>
+        <strong>Category:</strong>
+        {{this.category}}
+      </p>
+
+      <p>
+        <strong>Price:</strong>
+        ${{this.price}}
+      </p>
+
+      <p>
+        <strong>Stock:</strong>
+        {{this.stock}}
+      </p>
+
+      <a href="/products/{{this._id}}">
+        View Details
+      </a>
+
+    </div>
+
+  {{/each}}
+
+</div>
+
+<div class="pagination">
+
+  {{#if hasPrevPage}}
+    <a href="/products?page={{prevPage}}">
+      Previous
+    </a>
+  {{/if}}
+
+  <p>
+    Page {{page}} of {{totalPages}}
+  </p>
+
+  {{#if hasNextPage}}
+    <a href="/products?page={{nextPage}}">
+      Next
+    </a>
+  {{/if}}
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/products.js"></script>

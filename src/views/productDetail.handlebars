@@ -1,0 +1,56 @@
+<h1>{{product.title}}</h1>
+
+<div class="card">
+
+  <p>
+    <strong>Description:</strong>
+    {{product.description}}
+  </p>
+
+  <p>
+    <strong>Category:</strong>
+    {{product.category}}
+  </p>
+
+  <p>
+    <strong>Price:</strong>
+    ${{product.price}}
+  </p>
+
+  <p>
+    <strong>Stock:</strong>
+    {{product.stock}}
+  </p>
+
+  <p>
+    <strong>Code:</strong>
+    {{product.code}}
+  </p>
+
+  <button onclick="addToCart('{{product._id}}')">
+    Add to Cart
+  </button>
+
+</div>
+
+<br>
+
+<a href="/products">Back to products</a>
+
+<script>
+  const cartId = "PASTE_CART_ID_HERE";
+
+  async function addToCart(productId) {
+    const response = await fetch(`/api/carts/${cartId}/products/${productId}`, {
+      method: "POST"
+    });
+
+    const data = await response.json();
+
+    if (data.status === "success") {
+      alert("Book added to cart!");
+    } else {
+      alert("Error adding book to cart");
+    }
+  }
+</script>
